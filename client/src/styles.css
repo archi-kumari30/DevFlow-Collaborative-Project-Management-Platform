@@ -1,1 +1,365 @@
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e5e7eb;background:#0b1020;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 50% 0%,#1e3154 0%,#0b1020 55%)}a{color:inherit;text-decoration:none}.shell{max-width:1120px;margin:auto;padding:28px 28px 24px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26334c;padding:8px 0 22px}.brand{font-weight:800;font-size:21px;letter-spacing:-.7px}.nav-note{color:#94a3b8;font-size:13px}.hero{padding:105px 0 85px;max-width:760px}.eyebrow{color:#67e8f9;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(48px,8vw,82px);line-height:1.02;letter-spacing:-5px;margin:20px 0}.hero h1 span{color:#8bafff}.intro{max-width:570px;color:#aab6ca;font-size:18px;line-height:1.7}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.primary,.secondary{padding:13px 18px;border-radius:9px;font-weight:700;font-size:14px}.primary{background:#7397ff;color:#091126}.secondary{border:1px solid #40506d;color:#dbeafe}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cards article{border:1px solid #263650;background:#111a2d;padding:24px;border-radius:14px}.cards b{color:#67e8f9;font-size:11px;letter-spacing:1px}.cards h2{font-size:19px;margin:20px 0 8px}.cards p,footer{color:#94a3b8;line-height:1.6}footer{padding:50px 0 10px;font-size:12px}@media(max-width:700px){.shell{padding:20px}.hero{padding:75px 0}.hero h1{letter-spacing:-3px}.cards{grid-template-columns:1fr}.intro{font-size:16px}}
+
+/* =========================================
+   DEVFLOW - GLOBAL THEME
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080f1e;
+  color: #f1f5f9;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* =========================================
+   HOME NAVIGATION
+========================================= */
+
+.home-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.projects-nav-link {
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects-nav-link:hover {
+  color: #67e8f9;
+}
+
+/* =========================================
+   PROJECTS PAGE
+========================================= */
+
+.projects-shell {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px clamp(20px, calc((100vw - 1120px) / 2), 100px);
+  background:
+    radial-gradient(ellipse at top left, #172b4d 0%, transparent 45%),
+    #080f1e;
+  color: #f1f5f9;
+}
+
+.projects-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 58px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid #263650;
+}
+
+.projects-nav .brand {
+  color: #f1f5f9;
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.projects-nav .brand:hover {
+  color: #8bafff;
+}
+
+.nav-note {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.projects-header {
+  padding: 65px 0 40px;
+}
+
+.projects-header .eyebrow {
+  color: #8bafff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.projects-header h1 {
+  margin: 12px 0;
+  color: #f8fafc;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.projects-intro {
+  max-width: 550px;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.projects-content {
+  padding-bottom: 50px;
+}
+
+.projects-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.projects-section-heading h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.projects-section-heading span {
+  padding: 7px 12px;
+  border: 1px solid #334663;
+  border-radius: 20px;
+  background: #14223a;
+  color: #b9c9e2;
+  font-size: 13px;
+}
+
+/* =========================================
+   PROJECT GRID
+========================================= */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+/* =========================================
+   PROJECT CARD
+========================================= */
+
+.project-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #263b5a;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #17243b, #101a2d);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #6489ce;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+}
+
+.project-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.project-card-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.project-card-description {
+  min-height: 48px;
+  margin: 18px 0;
+  color: #a9b8ce;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.project-card-date {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #2b3d59;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* =========================================
+   PROJECT STATUS
+========================================= */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #365d57;
+  border-radius: 30px;
+  background: #142d2b;
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.4px;
+}
+
+.project-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #86efac;
+}
+
+/* =========================================
+   LOADING, EMPTY AND ERROR STATES
+========================================= */
+
+.project-message {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px dashed #40506d;
+  border-radius: 14px;
+  background: #111d32;
+  text-align: center;
+}
+
+.project-message h2 {
+  margin: 12px 0 8px;
+  color: #f1f5f9;
+  font-size: 20px;
+}
+
+.project-message p {
+  max-width: 420px;
+  margin: 5px 0;
+  color: #a9b8ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #40506d;
+  border-top-color: #8bafff;
+  border-radius: 50%;
+  animation: project-spin 0.8s linear infinite;
+}
+
+@keyframes project-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state-icon {
+  color: #8bafff;
+  font-size: 38px;
+}
+
+.retry-button {
+  margin-top: 18px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #8bafff;
+  color: #091126;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.retry-button:hover {
+  background: #b1c8ff;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.projects-shell a:focus-visible,
+.projects-shell button:focus-visible,
+.nav a:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-shell {
+    padding: 20px;
+  }
+
+  .projects-header {
+    padding: 48px 0 30px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-section-heading {
+    align-items: flex-start;
+  }
+
+  .home-nav-links {
+    gap: 12px;
+  }
+
+  .nav-note {
+    display: none;
+  }
+
+  .project-card {
+    padding: 21px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+
+  .project-card {
+    transition: none;
+  }
+}
